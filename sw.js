@@ -1,5 +1,5 @@
 // แอประบบผู้เชี่ยวชาญ ISO/IEC สมอ. · ไฟล์นี้ไม่มีข้อมูลหรือรหัสใด ๆ
-const VER = '2569.12.31-8', SHELL = 'tisi-shell-' + VER;
+const VER = '2570.01.01-1', SHELL = 'tisi-shell-' + VER;
 const FILES = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k.indexOf('tisi-shell-') === 0 && k !== SHELL).map(k => caches.delete(k)))).then(() => self.clients.claim())));
@@ -22,7 +22,7 @@ async function notify() {
   } catch (err) { /* แสดงข้อความทั่วไป */ }
   if (r && r.gone) {
     const s = await self.registration.pushManager.getSubscription(); if (s) await s.unsubscribe();
-    return show('ปิดการแจ้งเตือนของเครื่องนี้แล้ว', { body: 'เปิดใหม่ได้ในหน้างานผู้ดูแลระบบ', tag: 'gone' });
+    return show('ปิดการแจ้งเตือนของเครื่องนี้แล้ว', { body: 'เข้าสู่ระบบแล้วเปิดใหม่ได้ในหน้าหลักหรือหน้างานผู้ดูแลระบบ', tag: 'gone' });
   }
   if (!r || !r.list.length) return show('ระบบผู้เชี่ยวชาญ ISO/IEC', { body: 'มีรายการที่ต้องตรวจสอบ โปรดเปิดแอป', tag: 'generic', data: { ref: 'todo' } });
   for (const n of r.list) await show(n.t, { body: n.b, tag: 'n-' + n.ref + '-' + n.t, renotify: true, data: { ref: n.ref || 'set' }, actions: /^[LD]\d/.test(n.ref) ? [{ action: 'open', title: 'เปิดรายการ' }, { action: 'done', title: 'ดำเนินการแล้ว' }] : [] });
@@ -34,7 +34,7 @@ self.addEventListener('notificationclick', e => {
   const ref = ((e.notification.data || {}).ref || 'todo') + (e.action === 'done' ? '!' : '');
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(l => {
     const c = l.filter(x => x.url.indexOf(self.registration.scope) === 0)[0];
-    if (!c) return self.clients.openWindow('./#v=admin&do=' + encodeURIComponent(ref));
+    if (!c) return self.clients.openWindow('./#do=' + encodeURIComponent(ref));
     c.postMessage({ ref });
     return c.focus();
   }));
