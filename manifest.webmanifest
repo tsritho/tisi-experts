@@ -1,0 +1,42 @@
+{
+ "id": "/tisi-experts/",
+ "name": "ระบบผู้เชี่ยวชาญ ISO/IEC สมอ.",
+ "short_name": "ISO/IEC สมอ.",
+ "description": "ข้อมูลผู้เชี่ยวชาญ Ballot และร่างมาตรฐาน ISO/IEC สำหรับเจ้าหน้าที่ สมอ.",
+ "lang": "th",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f4f6f9",
+ "theme_color": "#14264a",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Ballot และร่างมาตรฐาน",
+   "url": "./#v=work"
+  },
+  {
+   "name": "งานของผู้ดูแลระบบ",
+   "url": "./#v=admin"
+  }
+ ]
+}
