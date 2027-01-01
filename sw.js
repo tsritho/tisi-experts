@@ -1,5 +1,5 @@
 // แอประบบผู้เชี่ยวชาญ ISO/IEC สมอ. · ไฟล์นี้ไม่มีข้อมูลหรือรหัสใด ๆ
-const VER = '2570.01.01-7', SHELL = 'tisi-shell-' + VER;
+const VER = '2570.01.01-8', SHELL = 'tisi-shell-' + VER;
 const FILES = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k.indexOf('tisi-shell-') === 0 && k !== SHELL).map(k => caches.delete(k)))).then(() => self.clients.claim())));
