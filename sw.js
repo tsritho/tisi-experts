@@ -1,5 +1,5 @@
 // แอประบบผู้เชี่ยวชาญ ISO/IEC สมอ. · ไฟล์นี้ไม่มีข้อมูลหรือรหัสใด ๆ
-const VER = '2570.01.01-12', SHELL = 'tisi-shell-' + VER;
+const VER = '2570.01.01-13', SHELL = 'tisi-shell-' + VER;
 const FILES = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(SHELL).then(c => c.addAll(FILES))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k.indexOf('tisi-shell-') === 0 && k !== SHELL).map(k => caches.delete(k)))).then(() => self.clients.claim())));
@@ -25,10 +25,10 @@ async function notify() {
     return show('ปิดการแจ้งเตือนของเครื่องนี้แล้ว', { body: 'เข้าสู่ระบบแล้วเปิดใหม่ได้ในหน้าหลักหรือหน้างานผู้ดูแลระบบ', tag: 'gone' });
   }
   if (!r || !r.list.length) return show('ระบบผู้เชี่ยวชาญ ISO/IEC', { body: 'มีรายการที่ต้องตรวจสอบ โปรดเปิดแอป', tag: 'generic', data: { ref: 'todo' } });
-  for (const n of r.list) await show(n.t, { body: n.b, tag: 'n-' + n.ref + '-' + n.t, renotify: true, data: { ref: n.ref || 'set' }, actions: /^[LD]\d/.test(n.ref) ? [{ action: 'open', title: 'เปิดรายการ' }, { action: 'done', title: 'ดำเนินการแล้ว' }] : [] });
+  for (const n of r.list) await show(n.t, { body: n.b, tag: 'n-' + n.ref + '-' + n.t, renotify: true, data: { ref: n.ref || 'set' }, actions: /^[LD]\d/.test(n.ref) ? [{ action: 'open', title: 'เปิดรายการ' }, { action: 'done', title: /^L/.test(n.ref) ? 'ดำเนินการต่อ' : 'ดำเนินการแล้ว' }] : [] });
   if (self.navigator.setAppBadge) try { await self.navigator.setAppBadge(); } catch (err) { /* เครื่องไม่รองรับ */ }
 }
-// "ดำเนินการแล้ว" เปิดแบบบันทึกผลของรายการนั้น เพื่อระบุผลและแนบหลักฐานก่อนบันทึก
+// Ballot: เปิดขั้นตอนเสนอ ผอ.กป. ของเรื่องนั้น · คำขอ OSD: "ดำเนินการแล้ว" เปิดแบบบันทึกผลของรายการนั้น เพื่อระบุผลและแนบหลักฐานก่อนบันทึก
 self.addEventListener('notificationclick', e => {
   e.notification.close();
   const ref = ((e.notification.data || {}).ref || 'todo') + (e.action === 'done' ? '!' : '');
